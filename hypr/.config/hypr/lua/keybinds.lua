@@ -2,11 +2,13 @@ local mod = "SUPER"
 local terminal = "foot"
 local dsp = hl.dsp
 local bind = hl.bind
+local smart = require("lua.features.smart_launch")
+local pads = require("lua.features.scratchpads")
 
 
 bind(mod .. " + SPACE", dsp.window.close()) -- legacy L4
 bind(mod .. " + M", dsp.exit()) -- legacy L5
-bind(mod .. " + E", dsp.exec_cmd("dolphin")) -- legacy L6
+bind(mod .. " + E", smart.action([[class:(?i)^(thunar|org\.xfce\.thunar)$]], "thunar")) -- legacy L6
 bind(mod .. " + F", dsp.window.float({ action = "toggle" })) -- legacy L7
 bind(mod .. " + P", dsp.window.pseudo()) -- legacy L8
 bind(mod .. " + J", dsp.layout("togglesplit")) -- legacy L9
@@ -39,8 +41,11 @@ bind(mod .. " + ALT + down", dsp.window.resize({ x = 0, y = 30, relative = true 
 
 -- Magic space (psudo minimize window)
 bind(mod .. " + grave", dsp.workspace.toggle_special("magic")) -- legacy L38
-bind(mod .. " + SHIFT + grave", dsp.window.move({ workspace = "+0", follow = true })) -- legacy L39
-bind(mod .. " + SHIFT + grave", dsp.window.move({ workspace = "special:magic", follow = true })) -- legacy L40
+-- Preserve both legacy actions in their original order.
+bind(mod .. " + SHIFT + grave", function()
+    hl.dispatch(dsp.window.move({ workspace = "+0", follow = true })) -- legacy L39
+    hl.dispatch(dsp.window.move({ workspace = "special:magic", follow = true })) -- legacy L40
+end)
 
 -- Switch workspaces with mainMod + [0-9]
 bind(mod .. " + 1", dsp.focus({ workspace = 1 })) -- legacy L43
@@ -75,7 +80,7 @@ bind(mod .. " + ALT + 5", dsp.window.move({ workspace = 5, follow = false })) --
 bind(mod .. " + ALT + 6", dsp.window.move({ workspace = 6, follow = false })) -- legacy L72
 bind(mod .. " + ALT + 7", dsp.window.move({ workspace = 7, follow = false })) -- legacy L73
 bind(mod .. " + ALT + 8", dsp.window.move({ workspace = 8, follow = false })) -- legacy L74
-bind(mod .. " + ALT + 8", dsp.window.move({ workspace = 9, follow = false })) -- legacy L75
+bind(mod .. " + ALT + 9", dsp.window.move({ workspace = 9, follow = false })) -- legacy L75
 
 -- Scroll through existing workspaces with mainMod + scroll
 bind(mod .. " + mouse_down", dsp.focus({ workspace = "e+1" })) -- legacy L78
@@ -86,8 +91,8 @@ bind(mod .. " + mouse:272", dsp.window.drag(), { mouse = true }) -- legacy L82
 bind(mod .. " + mouse:273", dsp.window.resize(), { mouse = true }) -- legacy L83
 
 -- Shortcuts
-bind(mod .. " + V", dsp.exec_cmd("kitty --class clipse 'clipse'")) -- legacy L86
-bind(mod .. " + Z", dsp.exec_cmd("zen-bin &")) -- legacy L87
+bind(mod .. " + V", smart.action("class:^clipse$", "kitty --class clipse 'clipse'")) -- legacy L86
+bind(mod .. " + Z", smart.action([[class:^(zen|zen-bin|zen-alpha|zen-beta|app\.zen_browser\.zen)$]], "zen-bin")) -- legacy L87
 bind(mod .. " + Q", dsp.exec_cmd(terminal)) -- legacy L88
 bind(mod .. " + X", dsp.exec_cmd("rofi -show drun")) -- legacy L89
 bind(mod .. " + SHIFT + X", dsp.exec_cmd("rofi -show run")) -- legacy L90
@@ -97,16 +102,31 @@ bind(mod .. " + T", dsp.exec_cmd("$HOME/.config/waybar/configs/selector.sh")) --
 bind(mod .. " + N", dsp.exec_cmd("swaync-client -t -sw")) -- legacy L94
 bind(mod .. " + L", dsp.exec_cmd("hyprlock --grace 30")) -- legacy L95
 bind(mod .. " + ALT + P", dsp.exec_cmd("hyprpicker -a")) -- legacy L96
-bind(mod .. " + H", dsp.exec_cmd("toggleopaque")) -- legacy L97
+bind(mod .. " + SHIFT + H", dsp.exec_cmd("toggleopaque")) -- legacy L97
 bind(mod .. " + O", dsp.exec_cmd("$HOME/.config/hypr/scripts/ollama.sh")) -- legacy L98
 bind(mod .. " + K", dsp.exec_cmd("kitty --class blackout 'blackout'")) -- legacy L99
 bind("ALT + Control_R", dsp.exec_cmd("killall -SIGUSR1 waybar")) -- legacy L100
 -- Legacy L101: exec with empty command; no action to migrate.
 
+-- Native scratchpads (separate from the legacy Magic Space)
+pads.bind(mod .. " + SHIFT + Q", {
+    name = "scratch-terminal",
+    app_id = "hypr-scratch-terminal",
+    command = "foot --app-id=hypr-scratch-terminal",
+    size = { "monitor_w*0.80", "monitor_h*0.70" },
+})
+
+pads.bind(mod .. " + ALT + E", {
+    name = "scratch-superfile",
+    app_id = "hypr-scratch-superfile",
+    command = "foot --app-id=hypr-scratch-superfile spf",
+    size = { "monitor_w*0.85", "monitor_h*0.80" },
+})
+
 -- Function keys
 bind("SHIFT + Print", dsp.exec_cmd("grimshot save area")) -- legacy L104
 bind("Print", dsp.exec_cmd("grimshot copy area")) -- legacy L105
-bind("XF86Calculator", dsp.exec_cmd("gnome-calculator")) -- legacy L106
+bind("XF86Calculator", smart.action([[class:^org\.gnome\.Calculator$]], "gnome-calculator")) -- legacy L106
 bind("XF86Search", dsp.exec_cmd("rofi -show drun")) -- legacy L107
 
 -- Media keys
