@@ -1,22 +1,23 @@
 #!/bin/bash
+set -euo pipefail
 
-DIR="$HOME/Pictures/wallpapers/"
-if [ ! -z "$1" ]; then
-	DIR="$DIR$1"
+script_dir=$(dirname -- "$0")
+root="$HOME/Pictures/wallpapers"
+if [[ ${1:-} = /* ]]; then
+    dir=$1
+else
+    dir="$root/${1:-}"
+fi
+if [[ ! -d "$dir" ]]; then
+    printf 'Wallpaper directory not found: %s\n' "$dir" >&2
+    exit 1
 fi
 
-PICS=($(find ${DIR} -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" -o -name "*.gif" -o -name "*.webp" \)))
-WALLPAPER_PATH=${PICS[ $RANDOM % ${#PICS[@]} ]}
+# NUL-separated paths are safe even with spaces, quotes and glob characters.
+mapfile -d '' -t pics < <(find "$dir" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' -o -iname '*.webp' \) -print0)
+if (( ${#pics[@]} == 0 )); then
+    printf 'No wallpapers found in %s\n' "$dir" >&2
+    exit 1
+fi
 
-# Transition
-FPS=75
-TYPE="any"
-DURATION=1
-SWWW_TRANSITION="--transition-fps $FPS --transition-type $TYPE --transition-duration $DURATION"
-
-wallust run ${WALLPAPER_PATH}
-swww query || swww init && swww img ${WALLPAPER_PATH} $SWWW_TRANSITION
-pkill waybar
-pkill swaync
-waybar
-swaync
+exec "$script_dir/swww.sh" "${pics[RANDOM % ${#pics[@]}]}"

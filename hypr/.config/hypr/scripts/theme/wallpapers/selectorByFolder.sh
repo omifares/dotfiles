@@ -1,55 +1,29 @@
 #!/bin/bash
+set -euo pipefail
 
-# Get current wallpaper #
-current_wallpaper=$(swww query | awk '{print $8}' | sed -n "s/\// /g;p" | awk '{print $6}')
-
-# wallpapers root
-wallpapers_dir="$HOME/Pictures/wallpapers"
-
-# List styles (subfolders) in wallpapers dir
-styles=$(ls -1 "$wallpapers_dir") || {
-  echo "Error: No subfolders found in $wallpapers_dir, If you want to group your wallpapers please separate them into folders"
-  $(rofi -e "Error: No subfolders found in $wallpapers_dir, If you want to group your wallpapers please separate them into folders")
-  exit 1
-}
-
-###################
-# Rofi style menu #
-###################
-selected_style=$(echo "󰄲 $current_wallpaper
-$styles" | rofi -dmenu -p "Select style")
-
-if [[ -z "$selected_style" ]]; then
-  exit 1
+script_dir=$(dirname -- "$0")
+root="$HOME/Pictures/wallpapers"
+if [[ ! -d "$root" ]]; then
+    rofi -e "Wallpaper directory not found: $root"
+    exit 1
 fi
 
-# Lists the wallpapers in the selected style (subfolder)
-wallpapers_list=$(ls -1 "$wallpapers_dir/$selected_style" | grep -E 'jpg|png|gif|webp|jpeg' | sed -E 's/(.jpg|.png|.gif|.webp|.jpeg)$//g') || {
-  echo "Error: No wallpapers found in $wallpapers_dir/$selected_style"
-  $(rofi -e "Error: Error: No wallpapers found in $wallpapers_dir/$selected_style")
-  exit 1
-}
+styles=()
+labels=()
+while IFS= read -r -d '' dir; do
+    [[ "$dir" == *$'\n'* ]] && continue
+    styles+=("$dir")
+    labels+=("${dir##*/}")
+done < <(find "$root" -mindepth 1 -maxdepth 1 -type d -print0 | sort -z)
 
-########################
-# Rofi wallpapers menu #
-########################
-selected_wallpaper=$(
-echo "󰄲 $current_wallpaper
-  Random
-$wallpapers_list" | rofi -dmenu -p "Select wallpaper")
-
-# No wallpaper
-if [[ -z "$selected_wallpaper" ]]; then
-  exit 1
+if (( ${#styles[@]} == 0 )); then
+    rofi -e "No wallpaper styles found in $root"
+    exit 1
 fi
-
-if [[ $selected_wallpaper =~  "Random" ]]; then
-  "$HOME/.config/hypr/scripts/theme/wallpapers/random.sh" "$selected_style"
-  exit 0
+if ! choice=$(printf '%s\n' "${labels[@]}" | rofi -dmenu -no-custom -format i -p "Select style"); then
+    exit 0
 fi
+[[ "$choice" =~ ^(0|[1-9][0-9]*)$ ]] || exit 1
+(( choice < ${#styles[@]} )) || exit 1
 
-# Reconstruct the path
-selected_path="$wallpapers_dir/$selected_style/$selected_wallpaper.*"
-
-# Execute the wallpaper changer script
-"$HOME/.config/hypr/scripts/theme/wallpapers/swww.sh" "$selected_path"
+exec "$script_dir/selector.sh" "${styles[choice]}"

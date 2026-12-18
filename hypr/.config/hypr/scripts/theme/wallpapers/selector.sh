@@ -1,34 +1,34 @@
 #!/bin/bash
+set -euo pipefail
 
-# Construct a wallpapers path
-wallpapers_dir="$HOME/Pictures/wallpapers"
-wallpapers_list=$(ls -1 "$wallpapers_dir"/*/ | grep -E 'jpg|png|gif|webp|jpeg' | sed -E 's/(.jpg|.png|.gif|.webp|.jpeg)$//g') || {
-  echo "Error: No wallpapers found in $wallpapers_dir"
-  $(rofi -e "No wallpapers found in $wallpapers_dir")
-  # exit 1
-}
-
-
-# Rofi #
-current_wallpaper=$(swww query | awk '{print $8}' | sed -n "s/\// /g;p" | awk '{print $6}')
-selected_wallpaper=$(
-echo "[*] $current_wallpaper"
-echo "random"
-$wallpapers_list" | rofi -dmenu -p "Select your wallpaper"
-)
-
-if [[ -z "$selected_wallpaper" ]]; then
-  # No wallpaper selected
-  exit 1
+script_dir=$(dirname -- "$0")
+dir=${1:-"$HOME/Pictures/wallpapers"}
+if [[ ! -d "$dir" ]]; then
+    rofi -e "Wallpaper directory not found: $dir"
+    exit 1
 fi
+dir=$(realpath -- "$dir")
 
-if [[ "$selected_wallpaper" == "random" ]]; then
-  exec ./random $selected_wallpaper
-  exit 0
+# Map a Rofi row directly to its path, never rebuild a wildcard from a label.
+# Newlines cannot be represented as a single row in a dmenu menu.
+pics=()
+labels=("Random")
+while IFS= read -r -d '' file; do
+    [[ "$file" == *$'\n'* ]] && continue
+    pics+=("$file")
+    labels+=("${file#"$dir/"}")
+done < <(find "$dir" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' -o -iname '*.webp' \) -print0 | sort -z)
+
+if (( ${#pics[@]} == 0 )); then
+    rofi -e "No wallpapers found in $dir"
+    exit 1
 fi
-
-# Reconstruct the path #
-selected_path="$wallpapers_dir/*/$selected_wallpaper.*"
-
-# Execute the wallpaper script #
-"$HOME/.config/hypr/scripts/theme/wallpapers/swww.sh $selected_path"
+if ! choice=$(printf '%s\n' "${labels[@]}" | rofi -dmenu -no-custom -format i -p "Select wallpaper"); then
+    exit 0
+fi
+[[ "$choice" =~ ^(0|[1-9][0-9]*)$ ]] || exit 1
+(( choice < ${#labels[@]} )) || exit 1
+if (( choice == 0 )); then
+    exec "$script_dir/random.sh" "$dir"
+fi
+exec "$script_dir/swww.sh" "${pics[choice-1]}"
