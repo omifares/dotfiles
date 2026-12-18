@@ -131,7 +131,7 @@ Legacy Hyprlang files are retained separately for reference; the Lua modules def
 - **Scratchpads:** dedicated special workspaces for Foot and Superfile, with autofocus on show and duplicate-launch protection.
 - **Smart Workspaces:** previous-workspace navigation with an occupied-workspace fallback, empty workspace creation and window moves, plus urgent-window focus.
 - **Per-window opacity:** toggle an opaque override without replacing the other window rules.
-- **Desktop modes:** Normal, Focus (no gaps/borders, blur or shadows) and Performance (no animations, blur or shadows). Modes restore the previous baseline and are session-local.
+- **Desktop modes:** Normal, Focus (no gaps/borders, blur or shadows) and Performance (no animations, blur or shadows). Modes restore the previous baseline and are session-local. Waybar themes using Wallust's background color become opaque in Focus and Performance, then return to their normal opacity. After updating from an older configuration, regenerate the Wallust palette once.
 - **Wallust integration:** update border colors from the generated palette without a full compositor reload or resetting the desktop mode. A five-second fallback timer covers external palette changes.
 
 ## Tools and stack

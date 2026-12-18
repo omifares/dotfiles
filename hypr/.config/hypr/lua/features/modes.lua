@@ -5,6 +5,51 @@ local base_opacity = require("lua.rules").base_opacity
 local current = "normal"
 local baseline
 
+-- Waybar consumes this small CSS overlay through the Wallust palette.
+-- Keep it separate from the generated colors and the selected Waybar theme.
+local mode_css = assert(os.getenv("HOME"), "HOME is unset")
+    .. "/.config/waybar/wallust/desktop-mode.css"
+
+local function sync_waybar(mode)
+    local css = "/* Managed by Hyprland desktop modes. */\n"
+    if mode ~= "normal" then
+        -- Use the existing Wallust background, without its normal 25% alpha.
+        css = css .. "@define-color background @wallust_opaque_background;\n"
+    end
+
+    local existing = io.open(mode_css, "r")
+    if existing then
+        local previous = existing:read("*a")
+        existing:close()
+        if previous == css then return end
+    end
+
+    -- Replace atomically so a concurrent Waybar reload never reads partial CSS.
+    local temporary = mode_css .. ".tmp"
+    local file, err = io.open(temporary, "w")
+    if not file then
+        print("Waybar mode: " .. tostring(err))
+        return
+    end
+    local written, write_error = file:write(css)
+    local closed, close_error = file:close()
+    if not written or not closed then
+        os.remove(temporary)
+        print("Waybar mode: " .. tostring(write_error or close_error))
+        return
+    end
+    local renamed, rename_error = os.rename(temporary, mode_css)
+    if not renamed then
+        os.remove(temporary)
+        print("Waybar mode: " .. tostring(rename_error))
+        return
+    end
+
+    -- SIGUSR2 is the supported Waybar reload signal (including 0.12.0).
+    -- If Waybar is not running yet, it will read the overlay at startup.
+    hl.exec_cmd('pkill -USR2 -x -u "$(id -u)" waybar >/dev/null 2>&1 || true')
+end
+
 local function read(key)
     local value = hl.get_config(key)
     assert(value ~= nil, "Cannot read config: " .. key)
@@ -86,6 +131,7 @@ function M.set(mode)
 
     apply(mode)
     current = mode
+    sync_waybar(mode)
     if mode == "normal" then baseline = nil end
 
     hl.notification.create({
@@ -107,5 +153,8 @@ function M.cycle()
     }
     M.set(next_mode[current])
 end
+
+-- Reloading Hyprland resets session-local modes to Normal, including Waybar.
+sync_waybar(current)
 
 return M
