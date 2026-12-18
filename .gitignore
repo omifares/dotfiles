@@ -9,3 +9,5 @@ fish_variables*
 *.2
 *.3
 *.4
+*.swp
+/zed/.config/zed/settings_backup.json
