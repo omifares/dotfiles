@@ -9,6 +9,14 @@ local function toggle(pad)
     hl.dispatch(dsp.workspace.toggle_special(pad.name))
 end
 
+-- Explicitly focus the scratchpad after opening it (including first launch).
+local function show(pad, window)
+    if hl.get_active_special_workspace() ~= window.workspace then
+        toggle(pad)
+    end
+    hl.dispatch(dsp.focus({ window = window }))
+end
+
 local function target(pad)
     return hl.get_workspace("special:" .. pad.name)
 end
@@ -29,9 +37,7 @@ hl.on("window.open", function(window)
     pending[pad.name] = nil
 
     if in_pad(pad, window) then
-        if hl.get_active_special_workspace() ~= window.workspace then
-            toggle(pad)
-        end
+        show(pad, window)
     else
         -- A conflicting rule or manual relocation must not hide the window.
         hl.dispatch(dsp.focus({ window = window }))
@@ -55,7 +61,11 @@ function M.bind(keys, pad)
         local window = hl.get_window("class:^" .. pad.app_id .. "$")
         if window then
             if in_pad(pad, window) then
-                toggle(pad)
+                if hl.get_active_special_workspace() == window.workspace then
+                    toggle(pad)
+                else
+                    show(pad, window)
+                end
             else
                 -- If manually moved out of the pad, focus instead of duplicating.
                 hl.dispatch(dsp.focus({ window = window }))
