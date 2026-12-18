@@ -4,6 +4,7 @@ local dsp = hl.dsp
 local bind = hl.bind
 local smart = require("lua.features.smart_launch")
 local pads = require("lua.features.scratchpads")
+local opacity = require("lua.features.opacity")
 
 
 bind(mod .. " + SPACE", dsp.window.close()) -- legacy L4
@@ -102,7 +103,7 @@ bind(mod .. " + T", dsp.exec_cmd("$HOME/.config/waybar/configs/selector.sh")) --
 bind(mod .. " + N", dsp.exec_cmd("swaync-client -t -sw")) -- legacy L94
 bind(mod .. " + L", dsp.exec_cmd("hyprlock --grace 30")) -- legacy L95
 bind(mod .. " + ALT + P", dsp.exec_cmd("hyprpicker -a")) -- legacy L96
-bind(mod .. " + SHIFT + H", dsp.exec_cmd("toggleopaque")) -- legacy L97
+bind(mod .. " + SHIFT + H", opacity.toggle) -- legacy L97
 bind(mod .. " + O", dsp.exec_cmd("$HOME/.config/hypr/scripts/ollama.sh")) -- legacy L98
 bind(mod .. " + K", dsp.exec_cmd("kitty --class blackout 'blackout'")) -- legacy L99
 bind("ALT + Control_R", dsp.exec_cmd("killall -SIGUSR1 waybar")) -- legacy L100
