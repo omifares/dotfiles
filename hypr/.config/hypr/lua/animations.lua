@@ -1,6 +1,5 @@
-local profile = require("lua.profile")
-hl.config({ animations = { enabled = profile.classic } })
-if not profile.classic then return end
+-- Keep all Classic animation curves available in every mode.
+hl.config({ animations = { enabled = true } })
 
 hl.curve("wind", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
 hl.curve("winIn", { type = "bezier", points = { {.4, .6}, {.5, 1} } })

@@ -1,8 +1,5 @@
-local profile = require("lua.profile")
--- Keep this before the shared rules, as in classic.conf.
-if profile.classic then
-    hl.window_rule({ match = { title = "(.*)" }, opacity = "0.8" })
-end
+-- Base opacity stays before the shared rules; modes can disable just this rule.
+local base_opacity = hl.window_rule({ match = { title = "(.*)" }, opacity = "0.8" })
 
 hl.window_rule({ match = { fullscreen = true }, opacity = "1.0" }) -- legacy L1
 
@@ -83,3 +80,5 @@ hl.layer_rule({ match = { namespace = "swaync-control-center" }, blur = true }) 
 hl.layer_rule({ match = { namespace = "swaync-notification-window" }, blur = true }) -- legacy L77
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, ignore_alpha = 0 }) -- legacy L78
 hl.layer_rule({ match = { namespace = "swaync-notification-window" }, ignore_alpha = 0 }) -- legacy L79
+
+return { base_opacity = base_opacity }

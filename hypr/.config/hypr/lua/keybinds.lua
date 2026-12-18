@@ -5,6 +5,7 @@ local bind = hl.bind
 local smart = require("lua.features.smart_launch")
 local pads = require("lua.features.scratchpads")
 local opacity = require("lua.features.opacity")
+local modes = require("lua.features.modes")
 
 
 bind(mod .. " + SPACE", dsp.window.close()) -- legacy L4
@@ -98,7 +99,10 @@ bind(mod .. " + Q", dsp.exec_cmd(terminal)) -- legacy L88
 bind(mod .. " + X", dsp.exec_cmd("rofi -show drun")) -- legacy L89
 bind(mod .. " + SHIFT + X", dsp.exec_cmd("rofi -show run")) -- legacy L90
 bind(mod .. " + W", dsp.exec_cmd("$HOME/.cargo/bin/papers select")) -- legacy L91
-bind(mod .. " + SHIFT + T", dsp.exec_cmd("$HOME/.config/hypr/scripts/theme/selector-lua.sh")) -- legacy L92
+-- Desktop modes: the old Classic/Cyber selector becomes a native mode cycle.
+bind(mod .. " + SHIFT + T", modes.cycle) -- legacy L92
+bind(mod .. " + SHIFT + G", function() modes.toggle("focus") end)
+bind(mod .. " + SHIFT + B", function() modes.toggle("performance") end)
 bind(mod .. " + T", dsp.exec_cmd("$HOME/.config/waybar/configs/selector.sh")) -- legacy L93
 bind(mod .. " + N", dsp.exec_cmd("swaync-client -t -sw")) -- legacy L94
 bind(mod .. " + L", dsp.exec_cmd("hyprlock --grace 30")) -- legacy L95
