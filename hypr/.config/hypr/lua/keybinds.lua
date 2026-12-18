@@ -6,6 +6,7 @@ local smart = require("lua.features.smart_launch")
 local pads = require("lua.features.scratchpads")
 local opacity = require("lua.features.opacity")
 local modes = require("lua.features.modes")
+local workspaces = require("lua.features.workspaces")
 
 
 bind(mod .. " + SPACE", dsp.window.close()) -- legacy L4
@@ -83,6 +84,13 @@ bind(mod .. " + ALT + 6", dsp.window.move({ workspace = 6, follow = false })) --
 bind(mod .. " + ALT + 7", dsp.window.move({ workspace = 7, follow = false })) -- legacy L73
 bind(mod .. " + ALT + 8", dsp.window.move({ workspace = 8, follow = false })) -- legacy L74
 bind(mod .. " + ALT + 9", dsp.window.move({ workspace = 9, follow = false })) -- legacy L75
+
+-- Dynamic workspace navigation (numbered workspaces remain unchanged).
+bind(mod .. " + Tab", workspaces.back)
+bind(mod .. " + SHIFT + Tab", workspaces.urgent)
+bind(mod .. " + 0", workspaces.empty)
+bind(mod .. " + SHIFT + 0", function() workspaces.move_empty(true) end)
+bind(mod .. " + ALT + 0", function() workspaces.move_empty(false) end)
 
 -- Scroll through existing workspaces with mainMod + scroll
 bind(mod .. " + mouse_down", dsp.focus({ workspace = "e+1" })) -- legacy L78
