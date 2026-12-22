@@ -124,6 +124,11 @@ desktop_deps=(
   gnome-calculator:gnome-calculator xwayland:Xwayland xdg-desktop-portal-gtk
   cava:cava fastfetch:fastfetch
 )
+# DriftWM is optional. On machines where it is installed, provide its own
+# screencast backend without changing Hyprland's portal selection.
+if command -v driftwm >/dev/null; then
+  desktop_deps+=(xdg-desktop-portal-wlr)
+fi
 hypr_deps=(hypridle:hypridle hyprlock:hyprlock hyprpicker:hyprpicker xdg-desktop-portal-hyprland)
 missing_desktop=()
 missing_hypr=()
@@ -270,6 +275,10 @@ missing_external=()
 for cmd in wbg swww wallust clipse spf tschuss zen-bin blackout bluetui ollama; do
   command -v "$cmd" >/dev/null || missing_external+=("$cmd")
 done
+# DriftWM delegates support for X11 applications to xwayland-satellite.
+if command -v driftwm >/dev/null && ! command -v xwayland-satellite >/dev/null; then
+  missing_external+=(xwayland-satellite)
+fi
 for cmd in papers wg-toggle; do
   [[ -x "$HOME/.cargo/bin/$cmd" ]] || missing_external+=("$HOME/.cargo/bin/$cmd")
 done
