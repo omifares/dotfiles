@@ -112,7 +112,7 @@
       "default": ["", ""]
     },
     "tooltip-format": "{desc} \nVolume: {volume}%",
-    "on-click": "pavucontrol"
+    "on-click-right-release": "pavucontrol"
   },
   "hyprland/window": {
     "format": "{title}",
@@ -258,7 +258,7 @@
     "orientation": "horizontal",
     "modules": ["pulseaudio", "custom/mpd"],
     "drawer": {
-      "click-to-reveal": false,
+      "click-to-reveal": true,
       "transition-left-to-right": false
     }
   }
