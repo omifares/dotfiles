@@ -1,0 +1,157 @@
+{
+  "include": [
+    "$HOME/.config/waybar/settings.json",
+    "$HOME/.config/waybar/modules.json",
+    "$HOME/.config/waybar/wallust/clock-waybar.json"
+  ],
+  "modules-left": [
+    "custom/power",
+    "group/hwstats"
+  ],
+  "modules-center": [],
+  "modules-right": [
+    "group/wireless",
+    "group/music",
+    "custom/wg",
+    "custom/layout",
+    "custom/notification",
+    "inhibitor",
+    "clock#gar"
+  ],
+  "group/spaces": {
+    "orientation": "horizontal",
+    "modules": [
+      "custom/drift-bookmark1",
+      "custom/drift-bookmark2",
+      "custom/drift-bookmark3",
+      "custom/drift-bookmark4",
+      "custom/drift-bookmark5",
+      "custom/drift-bookmark6",
+      "custom/drift-bookmark7",
+      "custom/drift-bookmark8",
+      "custom/drift-bookmark9"
+    ]
+  },
+  "custom/layout": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" layout",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true
+  },
+  "custom/wg": {
+    "exec": "$HOME/.cargo/bin/wg-toggle --status",
+    "return-type": "json",
+    "interval": 5,
+    "on-click": "$HOME/.cargo/bin/wg-toggle",
+    "on-click-right": "$HOME/.cargo/bin/wg-toggle next",
+    "on-scroll-up": "$HOME/.cargo/bin/wg-toggle previous",
+    "on-scroll-down": "$HOME/.cargo/bin/wg-toggle next",
+    "format": "{icon}",
+    "format-icons": {
+      "disconnected": " ",
+      "connected": " "
+    },
+    "tooltip-format": "{} - {alt}"
+  },
+  "custom/power": {
+    "format": "",
+    "on-click": "tschuss -c $HOME/.config/tschuss/driftwm.conf -s $HOME/.config/tschuss/driftwm.css",
+    "on-click-middle": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm\"/wallpaper.sh random",
+    "on-click-right": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm\"/wallpaper.sh select",
+    "tooltip": false
+  },
+  "height": 30,
+  "spacing": 3,
+  "custom/drift-bookmark1": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" bookmark 1",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true,
+    "on-click": "driftwm msg action go-to-bookmark 1"
+  },
+  "custom/drift-bookmark2": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" bookmark 2",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true,
+    "on-click": "driftwm msg action go-to-bookmark 2"
+  },
+  "custom/drift-bookmark3": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" bookmark 3",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true,
+    "on-click": "driftwm msg action go-to-bookmark 3"
+  },
+  "custom/drift-bookmark4": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" bookmark 4",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true,
+    "on-click": "driftwm msg action go-to-bookmark 4"
+  },
+  "custom/drift-bookmark5": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" bookmark 5",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true,
+    "on-click": "driftwm msg action go-to-bookmark 5"
+  },
+  "custom/drift-bookmark6": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" bookmark 6",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true,
+    "on-click": "driftwm msg action go-to-bookmark 6"
+  },
+  "custom/drift-bookmark7": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" bookmark 7",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true,
+    "on-click": "driftwm msg action go-to-bookmark 7"
+  },
+  "custom/drift-bookmark8": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" bookmark 8",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true,
+    "on-click": "driftwm msg action go-to-bookmark 8"
+  },
+  "custom/drift-bookmark9": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" bookmark 9",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true,
+    "on-click": "driftwm msg action go-to-bookmark 9"
+  },
+  "custom/drift-title": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/bar-status.py\" title",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "max-length": 42,
+    "escape": true,
+    "tooltip": true
+  }
+}

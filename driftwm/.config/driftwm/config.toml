@@ -1,0 +1,134 @@
+autostart = ['bash "${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/start.sh"']
+
+[session]
+restore_windows = false
+suspend_on_close = false
+restore_camera = false
+restore_bookmarks = true
+
+[xwayland]
+enabled = true
+path = "/home/serafim/.cargo/bin/xwayland-satellite"
+
+[env]
+TERMINAL = "foot"
+LAUNCHER = "rofi -show drun"
+
+[input.keyboard]
+layout = "us,br"
+variant = ","
+options = "grp:alt_space_toggle"
+repeat_rate = 30
+repeat_delay = 250
+layout_independent = true
+
+[background]
+# Super+W selects a generated PNG tile and reloads the canvas + Wallust palette.
+# Set type = "none" to use swww instead.
+type = "tile"
+path = "~/.local/state/bellatrix-driftwm/tile.png"
+mirror_tile = true
+
+[navigation]
+resize_step = 30
+nudge_step = 30
+
+[navigation.bookmarks]
+"1" = [0, 0]
+"2" = [3000, 0]
+"3" = [6000, 0]
+"4" = [0, -2000]
+"5" = [3000, -2000]
+"6" = [6000, -2000]
+"7" = [0, -4000]
+"8" = [3000, -4000]
+"9" = [6000, -4000]
+
+[keybindings]
+"mod+space" = "close-window"
+"mod+m" = "quit"
+"mod+q" = "exec foot"
+"mod+e" = "exec thunar"
+"mod+x" = "exec rofi -show drun"
+"mod+shift+x" = "exec rofi -show run"
+"mod+z" = "exec zen-bin"
+"mod+v" = "exec kitty --class clipse clipse"
+"mod+n" = "spawn swaync-client -t -sw"
+"mod+shift+f" = "toggle-fullscreen"
+"mod+f" = "fit-window"
+"mod+c" = "center-window"
+"mod+shift+p" = "toggle-pin-to-screen"
+"mod+shift+c" = "reload-config"
+"mod+shift+q" = "exec foot"
+"mod+w" = 'spawn bash "${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/wallpaper.sh" select'
+"mod+shift+w" = 'spawn bash "${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/wallpaper.sh" random'
+"mod+ctrl+w" = "zoom-to-fit"
+"mod+shift+m" = "fit-window-snapped"
+"mod+equal" = "zoom-in"
+"mod+minus" = "zoom-out"
+"mod+0" = "zoom-reset"
+"mod+tab" = "cycle-windows forward"
+"mod+shift+tab" = "cycle-windows backward"
+"mod+up" = "center-nearest up"
+"mod+down" = "center-nearest down"
+"mod+left" = "center-nearest left"
+"mod+right" = "center-nearest right"
+"mod+shift+up" = "nudge-window up"
+"mod+shift+down" = "nudge-window down"
+"mod+shift+left" = "nudge-window left"
+"mod+shift+right" = "nudge-window right"
+"mod+alt+up" = "shrink-window down"
+"mod+alt+down" = "grow-window down"
+"mod+alt+left" = "shrink-window right"
+"mod+alt+right" = "grow-window right"
+"mod+l" = "spawn swaylock -f -c 000000"
+"mod+k" = "exec kitty --class blackout blackout"
+"mod+t" = "none"
+"Print" = "spawn grimshot copy area"
+"shift+Print" = "spawn grimshot save area"
+"XF86Calculator" = "exec gnome-calculator"
+"XF86Search" = "exec rofi -show drun"
+"XF86AudioRaiseVolume" = "spawn wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"
+"XF86AudioLowerVolume" = "spawn wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%-"
+"XF86AudioMute" = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+"XF86AudioPlay" = "spawn playerctl play-pause"
+"XF86AudioNext" = "spawn playerctl next"
+"XF86AudioPrev" = "spawn playerctl previous"
+"mod+1" = "go-to-bookmark 1"
+"mod+shift+1" = "move-to-bookmark 1"
+"mod+ctrl+1" = "set-bookmark 1"
+"mod+2" = "go-to-bookmark 2"
+"mod+shift+2" = "move-to-bookmark 2"
+"mod+ctrl+2" = "set-bookmark 2"
+"mod+3" = "go-to-bookmark 3"
+"mod+shift+3" = "move-to-bookmark 3"
+"mod+ctrl+3" = "set-bookmark 3"
+"mod+4" = "go-to-bookmark 4"
+"mod+shift+4" = "move-to-bookmark 4"
+"mod+ctrl+4" = "set-bookmark 4"
+"mod+5" = "go-to-bookmark 5"
+"mod+shift+5" = "move-to-bookmark 5"
+"mod+ctrl+5" = "set-bookmark 5"
+"mod+6" = "go-to-bookmark 6"
+"mod+shift+6" = "move-to-bookmark 6"
+"mod+ctrl+6" = "set-bookmark 6"
+"mod+7" = "go-to-bookmark 7"
+"mod+shift+7" = "move-to-bookmark 7"
+"mod+ctrl+7" = "set-bookmark 7"
+"mod+8" = "go-to-bookmark 8"
+"mod+shift+8" = "move-to-bookmark 8"
+"mod+ctrl+8" = "set-bookmark 8"
+"mod+9" = "go-to-bookmark 9"
+"mod+shift+9" = "move-to-bookmark 9"
+"mod+ctrl+9" = "set-bookmark 9"
+"mod+shift+l" = "switch-layout next"
+
+# Window drag wins over the default canvas-pan binding on a window.
+[mouse.on-window]
+"mod+shift+left" = "pan-viewport"
+"mod+right" = "resize-window"
+"mod+left" = "move-window"
+
+[mouse.on-canvas]
+"mod+shift+left" = "pan-viewport"
+"mod+left" = "pan-viewport"

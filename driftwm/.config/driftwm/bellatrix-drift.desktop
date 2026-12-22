@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=DriftWM (Bellatrix)
+Comment=Infinite canvas Wayland compositor
+Type=Application
+Exec=/usr/local/bin/driftwm
+TryExec=/usr/local/bin/driftwm
+DesktopNames=driftwm
+X-Bellatrix-Profile=true

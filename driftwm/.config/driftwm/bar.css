@@ -1,0 +1,59 @@
+/* Opaque panel for compositors without layer-shell backdrop blur. */
+* {
+    font-family: "JetBrainsMono Nerd Font", FontAwesome, Helvetica, sans-serif;
+    font-size: 12px;
+    color: @driftbar_fg;
+    border: none;
+    min-height: 0;
+}
+window#waybar {
+    background-color: @driftbar_bg;
+    color: @driftbar_fg;
+    border-bottom: 1px solid mix(@driftbar_bg, @driftbar_fg, 0.18);
+}
+label { background-color: transparent; }
+#spaces, #hwstats, #wireless, #music {
+    margin: 3px 2px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background-color: mix(@driftbar_bg, @driftbar_fg, 0.09);
+}
+#hwstats label, #wireless label, #music label {
+    padding: 0 4px;
+    margin: 0;
+    background-color: transparent;
+}
+#custom-power, #custom-wg, #custom-layout, #custom-notification,
+#inhibitor, #clock {
+    background-color: mix(@driftbar_bg, @driftbar_fg, 0.09);
+    border-radius: 8px;
+    padding: 0 9px;
+    margin: 3px 1px;
+}
+#custom-power { margin-left: 6px; font-weight: bold; }
+#clock { margin-right: 6px; font-weight: bold; }
+#custom-layout { font-weight: bold; }
+#spaces label {
+    color: @driftbar_fg;
+    margin: 2px 1px;
+    min-width: 17px;
+    padding: 0 4px;
+    border-radius: 5px;
+}
+#spaces label.active {
+    background-color: @driftbar_fg;
+    color: @driftbar_bg;
+    font-weight: bold;
+}
+#spaces label:hover { background-color: mix(@driftbar_bg, @driftbar_fg, 0.25); }
+#spaces label.active:hover { background-color: @driftbar_fg; }
+#custom-drift-title {
+    margin: 3px 3px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background-color: mix(@driftbar_bg, @driftbar_fg, 0.09);
+    font-weight: bold;
+}
+#custom-drift-title.empty { color: mix(@driftbar_bg, @driftbar_fg, 0.60); }
+tooltip { background-color: @driftbar_bg; border-radius: 6px; }
+tooltip label { color: @driftbar_fg; }

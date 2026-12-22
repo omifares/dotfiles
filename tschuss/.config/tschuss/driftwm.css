@@ -1,0 +1,16 @@
+@import "style.css";
+
+#window {
+    background-color: @wallust_opaque_background;
+}
+
+button {
+    background-color: mix(@wallust_opaque_background, @foreground, 0.08);
+    background-image: none;
+    border-radius: 10px;
+}
+
+button:hover {
+    background-color: mix(@wallust_opaque_background, @foreground, 0.18);
+    color: @color15;
+}
