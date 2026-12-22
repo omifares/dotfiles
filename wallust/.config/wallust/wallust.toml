@@ -55,7 +55,7 @@ bashtop.template = 'colors-bashtop.theme'
 bashtop.target = '~/.config/bashtop/user_themes/wallust.theme'
 
 vim.template = 'colors-vim.vim'
-vim.target = '.vim/colors/wallust.vim'
+vim.target = '~/.vim/colors/wallust.vim'
 
 superfile.template = 'colors-superfile.toml'
 superfile.target = '~/.config/superfile/theme/wallust.toml'
